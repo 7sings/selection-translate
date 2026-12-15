@@ -25,3 +25,7 @@
 ## 测试
 
 在仓库的 `extension-tests` 目录使用 Node.js 24 运行 `npm ci --ignore-scripts && npm test`。测试使用 jsdom 和模拟翻译器，覆盖选区、页面自带工具栏、右键消息、翻译面板和降级路径。真实模型下载和站点兼容性需要在 Chrome 中验证。
+
+## 许可证
+
+MIT License © 2026 7sings。完整条款见仓库根目录或扩展发布包中的 `LICENSE`。
