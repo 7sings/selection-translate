@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>local.zh.SelectionTranslate</string>
+  <key>CFBundleName</key><string>选词翻译</string>
+  <key>CFBundleDisplayName</key><string>选词翻译</string>
+  <key>CFBundleExecutable</key><string>选词翻译</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>2</string>
+  <key>CFBundleShortVersionString</key><string>1.1</string>
+  <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+  <key>LSMinimumSystemVersion</key><string>15.0</string>
+  <key>LSUIElement</key><true/>
+  <key>NSPrincipalClass</key><string>NSApplication</string>
+  <key>NSServices</key>
+  <array>
+    <dict>
+      <key>NSMenuItem</key><dict><key>default</key><string>翻译成中文</string></dict>
+      <key>NSMessage</key><string>translateSelection</string>
+      <key>NSPortName</key><string>选词翻译</string>
+      <key>NSSendTypes</key><array><string>NSStringPboardType</string><string>public.utf8-plain-text</string></array>
+      <key>NSRequiredContext</key><dict/>
+    </dict>
+  </array>
+</dict>
+</plist>

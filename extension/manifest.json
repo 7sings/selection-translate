@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "选词翻译",
+  "version": "1.0.0",
+  "minimum_chrome_version": "138",
+  "description": "选中网页正文中的单词或段落，在原文旁翻译成简体中文。使用 Chrome 本机翻译，无需桌面应用。",
+  "permissions": ["contextMenus"],
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [{
+    "matches": ["https://*/*", "http://*/*"],
+    "all_frames": true,
+    "js": ["translate.js", "content.js"],
+    "run_at": "document_idle"
+  }]
+}
