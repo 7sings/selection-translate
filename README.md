@@ -29,7 +29,7 @@
 - **右键翻译**　在支持 macOS 文本服务的应用中选中文字，右键选择「服务 → 翻译成中文」。无需辅助功能权限。
 - **划词按钮**　在设置中开启「划词后显示『翻译』按钮」，并在「系统设置 → 隐私与安全性 → 辅助功能」中授权。回到 Folo 拖选文字或双击单词，点击浮动按钮。
 - **应用范围**　划词默认关闭。开启后默认只在 Folo 中生效。取消「仅在 Folo 中使用」可尝试其他应用。若同时使用 Chrome 扩展，建议保留此选项。
-- **译文窗口**　左上角可调整原文语言。按 ⌘Return 复制译文，按 Esc 或 ⌘W 关闭。启用划词后，关闭窗口仍可从菜单栏管理应用。
+- **译文窗口**　左上角可调整原文语言。按 ⌘Return 复制译文，点击其他应用或桌面即可关闭，也可按 Esc 或 ⌘W 关闭。启用划词后，关闭窗口仍可从菜单栏管理应用。
 - **退出与卸载**　从菜单栏退出应用。要卸载，将应用移到废纸篓，并在辅助功能设置中移除授权。
 
 ### 没看到翻译按钮？
@@ -42,7 +42,7 @@
 
 项目使用 [Apple Translation](https://developer.apple.com/documentation/translation/translationsession) 和 [Chrome Translator API](https://developer.chrome.com/docs/ai/translator-api) 在本机处理文字。应用和扩展不保存翻译历史，不模拟复制，仅在点击「复制译文」或使用复制快捷键时改写剪贴板。
 
-- Mac 版仅在开启划词并授权后监听鼠标点击和滚动。遇到合适的选词手势时，它尝试读取目标应用的选区，跳过标记为安全或受保护的控件。对 Folo 使用 Electron 的 [AXManualAccessibility](https://www.electronjs.org/docs/latest/tutorial/accessibility) 接口。
+- Mac 版显示译文时监听其他应用的鼠标按下事件，用于关闭译文窗口。开启划词并授权后，还会监听鼠标点击和滚动。遇到合适的选词手势时，它尝试读取目标应用的选区，跳过标记为安全或受保护的控件。对 Folo 使用 Electron 的 [AXManualAccessibility](https://www.electronjs.org/docs/latest/tutorial/accessibility) 接口。
 - Chrome 扩展在匹配的 HTTP 和 HTTPS 页面中读取选区，点击翻译后才调用翻译引擎。你可以在扩展详情中将「网站访问权限」限制为指定站点。
 
 ## 从源码构建

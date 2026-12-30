@@ -8,6 +8,7 @@ final class TranslateWindow: NSWindow {
 @MainActor
 final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var window: NSWindow?
+    private var outsideClickMonitor: Any?
     private var hasRequest = false
     private let selection = SelectionController()
     private var status: NSStatusItem?
@@ -40,6 +41,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc private func settings() {
+        stopMonitoringOutsideClicks()
         show(SettingsView(controller: selection) { [weak self] in
             self?.translate("Reading helps us discover new ideas.")
         }, height: 315)
@@ -93,6 +95,22 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let result = ResultView(clean) { [weak self] in self?.settings() }
         show(result, height: clean.count < 45 ? 245 : (clean.count < 200 ? 315 : 405))
+        // Global events go to other apps, so our own controls and menus stay interactive.
+        if outsideClickMonitor == nil {
+            outsideClickMonitor = NSEvent.addGlobalMonitorForEvents(
+                matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+            ) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard let self, let window = self.window, window.attachedSheet == nil else { return }
+                    window.performClose(nil)
+                }
+            }
+        }
+    }
+
+    private func stopMonitoringOutsideClicks() {
+        if let outsideClickMonitor { NSEvent.removeMonitor(outsideClickMonitor) }
+        outsideClickMonitor = nil
     }
 
     func show<V: View>(_ view: V, height: CGFloat) {
@@ -126,6 +144,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func windowWillClose(_ notification: Notification) {
+        stopMonitoringOutsideClicks()
         window?.contentView = nil
         window = nil
         if !selection.enabled { NSApp.terminate(nil) }
